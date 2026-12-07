@@ -1,0 +1,109 @@
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h>
+#include<string.h>
+int r = 0;
+typedef struct {
+	char a; int n;
+}id;
+
+char buk[11] = "";
+int find(char a,int r) {
+	for (int i = 0; i < r; i++) {
+		if(buk[i]==a)return 0;
+	}
+	return 1;
+}
+char s1[100];
+char s2[100];
+char s3[100];
+
+void potugi(id ar[10],int n,int zan[10],int x,int y,int z) {
+	for (int i = 0; i < r; i++) {
+		if (s1[0] == ar[i].a && x>1)if (ar[i].n == 0)return;
+		if (s2[0] == ar[i].a && y>1)if (ar[i].n == 0)return;
+		if (s3[0] == ar[i].a && z>1)if (ar[i].n == 0)return;
+	}
+	int lm[10];
+	for (int i = 0; i < 10; i++) {
+		lm[i] = zan[i];
+		
+	}
+	if (n == r) {
+		char t1[100]="";
+		char t2[100]="";
+		char t3[100]="";
+		t1[x] = '\0'; t2[y] = '\0'; t3[z] = '\0';
+		for (int i = 0; i < r; i++) {
+			char t = ar[i].a;
+			int g = ar[i].n;
+			for (int k1 = 0; k1 <x; k1++) {
+				if (s1[k1] == t)t1[k1] = '0' + g;
+			}
+			for (int k2 = 0; k2 <y; k2++) {
+				if (s2[k2] == t)t2[k2] = '0' + g;
+				
+			}
+			for (int k3 = 0; k3 <z; k3++) {
+				if (s3[k3] == t)t3[k3] = '0' + g;
+				
+			}
+		}
+		int mn = (x < y ? x : y);
+		int mx = (x > y ? x : y);
+		int fe = 0;
+		int j = 0;
+		while (j < z) {
+			int it1 = 0; int it2 = 0;
+			if(j<x)it1 = t1[x - j - 1] - '0';
+			if(j<y)it2 = t2[y - j - 1] - '0';
+			int t = it1+it2+fe;
+			if ('0' + (t % 10) != t3[z - j - 1])return;
+			if (t >= 10)fe = 1;
+			if (t < 10)fe = 0;
+			j++;
+		}
+		if (fe == 1)return;
+		printf("|%s %s %s|", t1, t2, t3);
+		return;
+	}
+	char a = buk[n]; ar[n].a = a;
+	for (int i = 0; i < 10; i++) {
+		if (lm[i] == -1)continue;
+		else { lm[i] = -1;
+		for (int i = 0; i < 10; i++) {
+			zan[i]= lm[i];
+			}
+		ar[n].n = i; potugi(ar, n + 1, zan,x,y,z); lm[i] = 0;
+		}
+	}
+}
+int main() {
+	scanf("%s", &s1);
+	printf("%c", '+');
+	scanf("%s", &s2);
+	printf("%c", '=');
+	scanf("%s", &s3);
+	int x = strlen(s1);
+	int y = strlen(s2);
+	int z= strlen(s3);
+	for (int i = 0; i < x; i++) {
+		if (find(s1[i], r) == 1) { buk[r++] = s1[i]; }
+	}
+	for (int i = 0; i < y; i++) {
+		if (find(s2[i], r) == 1) { buk[r++] = s2[i]; }
+	}
+	for (int i = 0; i < z; i++) {
+		if (find(s3[i], r) == 1) { buk[r++] = s3[i]; }
+	}
+	if (r <= 10)buk[r] = '\0';
+	else return 0;
+	if ((x > z) || (y > z))return 0;
+	int n = 0;
+	id arr[10];
+	int zan[10];
+	for (int i = 0; i < 10; i++) {
+		zan[i] = 0;
+	}
+	potugi(arr,n,zan,x,y,z);
+
+}

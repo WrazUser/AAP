@@ -1,0 +1,94 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define __USE_MINGW_ANSI_STDIO 1
+#include<string.h>
+#include <Windows.h>
+//char alph[100]="abcdefghijklmnopqrstvuwxyz";
+char gl[100]="aeiouyаеёиоуыэюя";
+char sog[100]="bcdfghjklmnpqrstvwxzбвгджзйклмнпрстфхцчшщ";
+
+int len(char *b){
+    int i=0;
+    while(b[i]!='\0')i++;
+    return i;
+
+}
+int buk(char a){
+if(a=='ь' || a=='ъ')return 10;
+for(int i=0;i<16;i++){
+    if(a==gl[i])return 1;
+}
+return 0;
+
+
+}
+
+char next(char a){
+    if(a=='z')return 'b';
+    if(a=='щ')return 'б';
+    int i=0;
+    while(a!=sog[i]){
+        i++;
+    }
+    return sog[i+1];
+
+}
+
+
+char *p(char *a,char *b){
+
+    char c[100]="";
+    int x=len(b);
+    for(int i=x-1;i>=0;i--){
+        c[x-1-i]=b[i];
+
+    }
+    c[x]='\0';
+    char *p1=a;char *p2=c;
+    char *f=strcat(p1,p2);
+    int z=len(f);
+    for(int i=0;i<z-1;i+=2){
+        int a1=buk(f[i]);
+        int a2=buk(f[i+1]);
+        if(a1+a2==0){
+            f[i]=next(f[i]);
+        }
+        if(a1+a2==2){
+            f[i+1]='0';
+        }
+    }
+    char f1[100]="";
+    int j=0;
+    for(int i=0;i<z;i++){
+        if(f[i]!='0')f1[j++]=f[i];
+    }
+    char *t=f1;
+    return t;
+
+
+
+
+}
+//qwe rty - pr1
+//qweytr
+//йцукен
+//йцунек
+//боросль яков - pr2
+//боросльвокя
+//боротльвокя
+//живяукук воы
+//живяукукыов
+//живяукуков
+//
+int main(){
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    char a[100];
+    char b[100];
+    scanf("%s",&a);
+    scanf("%s",&b);
+   char *o= p(a,b);
+    printf("%s",o);
+
+}
+

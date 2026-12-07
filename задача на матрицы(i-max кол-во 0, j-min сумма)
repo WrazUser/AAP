@@ -1,0 +1,42 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+
+int* f(int ar[20][20], int n, int m) {
+	int mx0 = -1;
+	int i1 = -1; int j1 = -1;
+	int mns = 1000000;
+	for (int i = 0; i < n; i++) {
+		int k = 0;
+		for (int j = 0; j < m; j++) {
+			if (ar[i][j] == 0)k++;
+		}
+		if (mx0 < k && k != 0) { mx0 = k; i1 = i; }
+	}
+	for (int j = 0; j < m; j++) {
+		int sum = 0;
+		for (int i = 0; i < n; i++) {
+			sum += ar[i][j];
+		}
+		if (mns > sum) { mns = sum; j1 = j; }
+	}
+	static int a[2] = { i1,j1 };
+
+	return a;
+}
+
+
+int main() {
+	int N, M;
+	scanf("%d", &N);
+	scanf("%d", &M);
+	int ar[20][20];
+	for (int i = 0; i < N; i++) {
+		for (int j = 0; j < M; j++) {
+			scanf("%d", &ar[i][j]);
+		}
+	}
+	int* m = f(ar, N, M);
+	printf("i=%d,j=%d", m[0], m[1]);
+
+
+}

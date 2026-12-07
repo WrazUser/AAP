@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define __USE_MINGW_ANSI_STDIO 1
+#include<string.h>
+#include <Windows.h>
+#include<math.h>
+#include<locale.h>
+#include<stdlib.h>
+
+
+int len(char* a) {
+
+    int i = 0;
+    while (a[i] != '\0') { i++; }
+    return i;
+}
+int comp(char* p1, char* p2, int n) {
+
+    int k = 0;
+    for (int i = 0; i < n; i++) {
+        if (*(p1 + i) == *(p2 + i))k++;
+    }
+    if (k == n)return 1;
+    else return 0;
+}
+
+char* d(char* a, char* b) {
+
+    int ra = len(a); int rb = len(b);
+    int m = (ra >= rb ? rb : ra);
+    char* p1 = a; char* p2 = b;
+    while (m != 0) {
+        int r = ra - m;
+        char t = p2[m];
+        p1 = p1 + r;
+        p2[m] = '\0';
+
+        if (comp(p1, p2, m)) { p1 -= r; p1[ra - m] = '\0'; p2[m] = t; return strcat(p1, p2); }
+        p2[m] = t;
+        p1 -= r;
+        m--;
+
+    }
+    if (m == 0)return strcat(p1, p2);
+}
+
+int main() {
+    setlocale(LC_ALL, "");
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    int n;
+    scanf("%d", &n);
+    char p[100][100];
+
+    for (int i = 0; i < n; i++) {
+        char s1[100]; char s2[100];
+        scanf("%s", &s1); scanf("%s", &s2);
+        char* o1 = s1; char* o2 = s2;
+        char* t = d(o1, o2);
+        strcpy(p[i], t);
+
+
+    }
+
+
+    for (int i = 0; i < n; i++) {
+        printf("%s\n", p[i]);
+    }
+    return 0;
+
+}

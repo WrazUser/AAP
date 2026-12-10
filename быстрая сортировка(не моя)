@@ -1,0 +1,43 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+
+
+void swap(int* left, int* right) {
+    int temporary = *left;
+    *left = *right;
+    *right = temporary;
+}
+
+int partition(int* ms, int low, int high) {
+    int pivot = ms[high];
+    int boundary = low;
+    for (int scan = low; scan < high; ++scan) {
+        if (ms[scan] < pivot) {
+            swap(&ms[boundary++], &ms[scan]);
+        }
+    }
+    swap(&ms[boundary], &ms[high]);
+    return boundary;
+}
+
+void quick_sort(int* ms, int low, int high) {
+    if (low >= high) return;
+    int pivot = partition(ms, low, high);
+    quick_sort(ms, low, pivot - 1);
+    quick_sort(ms, pivot + 1, high);
+}
+
+int main() {
+    int ms[5];
+    for (int i = 0; i < 5; i++) {
+        int t; scanf("%d", &t);
+        ms[i] = t;
+
+    }
+
+    quick_sort(ms, 0, 4);
+    for (int i = 0; i < 5; ++i) {
+        printf("%d ", ms[i]);
+    }
+    return 0;
+}

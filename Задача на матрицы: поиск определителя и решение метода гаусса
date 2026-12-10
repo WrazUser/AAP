@@ -1,0 +1,134 @@
+#define _CRT_SECURE_NO_WARNINGS
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#include<string.h>
+#include <Windows.h>
+#include<math.h>
+#include<locale.h>
+#include<float.h>
+
+
+void arM(int **mat,int **M,int r,int c,int x){
+
+    for(int i=1;i<r;i++){
+        for(int j=0;j<c;j++){
+            if(j<x){
+                M[i-1][j]=mat[i][j];
+            }
+             if(j>x){
+                M[i-1][j-1]=mat[i][j];
+            }
+            }
+        }
+
+}
+
+
+int det(int **mat,int r,int c){
+if(r==1 && c==1)return mat[0][0];
+if(r==2 && c==2){
+    return mat[0][0]*mat[1][1]-mat[0][1]*mat[1][0];
+}
+
+int sum=0;
+for(int i=0;i<c;i++){
+    int t=mat[0][i];
+    int **M;
+    M=calloc(r-1,sizeof(int*));
+    for(int i=0;i<r-1;i++){
+        M[i]=calloc(c-1,sizeof(int));
+    }
+    arM(mat,M,r,c,i);
+    sum+=det(M,r-1,c-1)*t*pow(-1,2+i);
+}
+return sum;
+
+
+}
+
+
+
+void pere(int **Ar, int r1, int r2, int sto) {
+    for (int j = 0; j < sto; j++) {
+        int t = Ar[r1][j];
+        Ar[r1][j] = Ar[r2][j];
+        Ar[r2][j] = t;
+    }
+}
+void GM(int **m, int str, int sto) {
+      for (int i = 0; i < str; i++) {
+               if (m[i][i] == 0) {
+            for (int k = i + 1; k < str; k++) {
+                if (m[k][i] != 0) {
+                    pere(m, i, k, sto);
+                    break;
+                }
+            }
+        }
+
+               if (m[i][i] == 0) continue;
+
+
+        for (int k = i + 1; k < str; k++) {
+            if (m[k][i] != 0) {
+                int kof1 = m[i][i];
+                int kof2 = m[k][i];
+                for (int j = i; j < sto; j++) {
+                    m[k][j] = m[k][j] * kof1 - m[i][j] * kof2;
+                }
+            }
+        }
+    }
+
+
+    double *an;
+    an = malloc(sizeof(double)*(sto-1));
+  // double an[100];
+    for (int i = str - 1; i >= 0; i--) {
+        double res = m[i][sto - 1];
+       // printf("%d\n", res);
+        for (int j = i + 1; j < str; j++) {
+            res -= m[i][j] * an[j];
+        }
+        an[i] = res / m[i][i];
+
+    }
+
+    for (int i = 0; i < str; i++) {
+        printf("x%d = %.2f\n", i + 1, an[i]);
+    }
+}
+
+
+int main() {
+FILE *f=fopen("file.txt","r");
+setlocale(LC_ALL, "Russian");
+int **m;
+int **mk;
+
+int str,sto;fscanf(f,"%d%d",&str,&sto);
+m=calloc(str,sizeof(int*));
+mk=calloc(str,sizeof(int*));
+for(int i=0;i<str;i++){
+    m[i]=calloc(sto,sizeof(int));
+    mk[i]=calloc(sto-1,sizeof(int));
+    for(int j=0;j<sto;j++){
+        int t;
+        fscanf(f,"%d",&t);
+        m[i][j]=t;
+        if(j<sto-1)mk[i][j]=t;
+
+    }
+}
+if(det(mk,str,sto-1)==0){printf("решений нет или их бесконечно много");return 0;}
+
+GM(m,str,sto);
+
+
+return 0;
+
+
+
+}

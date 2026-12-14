@@ -1,0 +1,88 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include<stdio.h>
+
+int n, l, k; int flag = 0;
+FILE* out;
+//n*n
+//l-kolvo
+void st(int ar[25][25], int c, int i, int j,int fl) {
+	if (i + 2 < n) {
+		if (j + 1 < n)if (ar[i + 2][j + 1] == fl)ar[i + 2][j + 1] = c;
+		if (j - 1 >= 0)if (ar[i + 2][j - 1] == fl)ar[i + 2][j - 1] = c;
+	}
+	if (i - 2 >= 0) {
+		if (j + 1 < n)if (ar[i - 2][j + 1] == fl)ar[i - 2][j + 1] = c;
+		if (j - 1 >= 0)if (ar[i - 2][j - 1] == fl)ar[i - 2][j - 1] = c;
+	}
+	if (i - 1 >= 0) {
+		if (j + 2 < n)if (ar[i - 1][j + 2] == fl)ar[i - 1][j + 2] = c;
+		if (j - 2 >= 0)if (ar[i - 1][j - 2] == fl)ar[i - 1][j - 2] = c;
+	}
+	if (i + 1 < n) {
+		if (j + 2 < n)if (ar[i + 1][j + 2] == fl)ar[i + 1][j + 2] = c;
+		if (j - 2 >= 0)if (ar[i + 1][j - 2] == fl)ar[i + 1][j - 2] = c;
+	}
+}
+
+void camebackhaunted(int c,int m[25][25],int li,int lj) {
+	if (c == 0) {
+		flag++;
+		for (int i = 0; i < n; i++)
+			for (int j = 0; j < n; j++) {
+				if (m[i][j] == 1) {
+					
+					fprintf(out, "(%d,%d) ", i, j);
+				}
+			}
+		fprintf(out, "\n");
+		return;
+	}
+	
+	
+	for (int i = li; i < n; i++) {
+		int stj = 0;
+		if (i == li)stj = lj;
+		else stj = 0;
+		for (int j = stj; j < n; j++) {
+			if (m[i][j] == 0) {
+				m[i][j] = 1;
+				st(m, -c, i, j, 0);
+
+				
+				camebackhaunted(c - 1, m,i,j); m[i][j] = 0; st(m, 0, i, j, -c);
+
+			}
+			
+
+		}
+	}
+}
+
+int main() {
+	FILE* in = fopen("input.txt", "r");
+	out = fopen("output.txt", "w");
+	if (!in || !out) return 0;
+	fscanf(in, "%d %d %d", &n, &l, &k);
+	int mat[25][25];
+	for (int i = 0; i < n; i++)
+		for (int j = 0; j < n; j++) {
+			mat[i][j] = 0;
+	}
+	
+	
+	for (int i = 0; i < k; i++) {
+		int x, y;
+		fscanf(in, "%d %d", &x, &y);
+		mat[x][y] = 1;
+		st(mat, -1000, x, y, 0);
+		
+		
+	}
+	camebackhaunted(l,mat,0,0);
+	if (flag == 0)fprintf(out, "no solutions\n");
+
+	fclose(in);
+	fclose(out);
+	return 0;
+
+}
